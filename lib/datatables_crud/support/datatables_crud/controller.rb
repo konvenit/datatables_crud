@@ -48,7 +48,7 @@ module DatatablesCRUD
       actions.each { |action| send("define_#{action}") }
 
       if actions.present?
-        prepend_view_path(File.dirname(__FILE__) + '/../views')
+        prepend_view_path(File.dirname(__FILE__) + '/../../views')
       end
 
       @@parent_objects ||= {}
