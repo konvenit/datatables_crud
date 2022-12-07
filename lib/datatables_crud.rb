@@ -13,15 +13,15 @@ end
 
 module DatatablesCRUD
   require "#{__dir__}/datatables_crud/datatables/abstract_datatable"
-  require "#{__dir__}/datatables_crud/support/datatables_crud/controller"
 
   class Railtie < ::Rails::Railtie
-    configure do
-      # XXX: Is it coming too late? Zeitwerk does not seem to take care about these entries when the app is already running.
-      # Or the names / nesting are wrong?
-      ActiveSupport::Dependencies.autoload_paths << "#{__dir__}/datatables_crud/controllers"
-      ActiveSupport::Dependencies.autoload_paths << "#{__dir__}/datatables_crud/datatables"
-      # ActiveSupport::Dependencies.autoload_paths << "#{__dir__}/datatables_crud/support"
+    initializer "DatatablesCRUD inflection" do
+      ActiveSupport::Inflector.inflections(:en) do |inflect|
+        inflect.acronym "CRUD"
+      end
     end
+
+    ActiveSupport::Dependencies.autoload_paths << "#{__dir__}/datatables_crud/controllers"
+    ActiveSupport::Dependencies.autoload_paths << "#{__dir__}/datatables_crud/support"
   end
 end
