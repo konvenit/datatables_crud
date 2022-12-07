@@ -2,7 +2,7 @@ module DatatablesCRUD
   module Controller
     def crud_actions(actions)
       actions = [:index, :show, :new, :create, :edit, :update, :destroy] if actions == :all
-      before_filter :load_resource, :only => [:show, :edit, :update, :destroy].select { |action| actions.include?(action) }
+      before_action :load_resource, :only => [:show, :edit, :update, :destroy].select { |action| actions.include?(action) }
       actions.each { |action| send("define_#{action}") }
 
       if actions.present?
