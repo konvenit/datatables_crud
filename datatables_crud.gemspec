@@ -21,6 +21,6 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'rspec'
   s.add_development_dependency "rake"
   s.add_development_dependency "rspec-rails"
-  s.add_development_dependency "rails",       "> 3.2"
+  s.add_development_dependency "rails",       ">= 7.0"
   s.add_development_dependency "rack",        "> 1.4"
 end
